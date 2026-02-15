@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoWatch | Global Conflict & Events Tracker</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="globe-loader">
+                <div class="globe-ring"></div>
+                <div class="globe-ring"></div>
+                <div class="globe-ring"></div>
+                <i class="fas fa-globe"></i>
+            </div>
+            <h2>GEOWATCH</h2>
+            <p class="loading-text">Initializing global monitoring systems...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar - Premium Design -->
+    <nav id="nav-bar" class="hidden">
+        <div>
+            <div class="nav-toggle">
+                <a href="index.html" class="nav-link-active">
+                    <span>🔥</span> CONFLICTS
+                </a>
+                <a href="macro.html" class="nav-link-inactive">
+                    <span>📊</span> MACRO
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header id="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span class="logo-text">GEO<span class="accent">WATCH</span></span>
+                </div>
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span class="status-text">LIVE</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search countries, events, or regions...">
+                    <div id="search-results" class="search-results hidden"></div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="datetime">
+                    <span id="current-time" class="time"></span>
+                    <span id="current-date" class="date"></span>
+                </div>
+                <button id="toggle-sidebar" class="icon-btn" title="Toggle Sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button id="toggle-stats" class="icon-btn" title="Global Statistics">
+                    <i class="fas fa-chart-bar"></i>
+                </button>
+                <button id="toggle-fullscreen" class="icon-btn" title="Fullscreen">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Map Container -->
+            <div id="map-container">
+                <div id="map"></div>
+                
+                <!-- Map Controls -->
+                <div class="map-controls">
+                    <button id="zoom-in" class="map-btn" title="Zoom In">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button id="zoom-out" class="map-btn" title="Zoom Out">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button id="reset-view" class="map-btn" title="Reset View">
+                        <i class="fas fa-home"></i>
+                    </button>
+                    <div class="map-btn-divider"></div>
+                    <button id="toggle-heatmap" class="map-btn active" title="Toggle Heat Map">
+                        <i class="fas fa-fire"></i>
+                    </button>
+                    <button id="toggle-markers" class="map-btn" title="Toggle Event Markers">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                </div>
+                
+                <!-- Legend -->
+                <div id="legend" class="legend">
+                    <h4><i class="fas fa-palette"></i> Stability Index</h4>
+                    <div class="legend-scale">
+                        <div class="legend-gradient"></div>
+                        <div class="legend-labels">
+                            <span>Stable</span>
+                            <span>Moderate</span>
+                            <span>Unstable</span>
+                            <span>Critical</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats Overlay -->
+                <div id="quick-stats" class="quick-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-fire-alt"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="active-conflicts">--</span>
+                            <span class="stat-label">Active Conflicts</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="crisis-zones">--</span>
+                            <span class="stat-label">Crisis Zones</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-newspaper"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="news-today">--</span>
+                            <span class="stat-label">Events Today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-tabs">
+                    <button class="tab-btn active" data-tab="trending">
+                        <i class="fas fa-bolt"></i>
+                        <span>Trending</span>
+                    </button>
+                    <button class="tab-btn" data-tab="predictions">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Predictions</span>
+                    </button>
+                    <button class="tab-btn" data-tab="regions">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>Regions</span>
+                    </button>
+                    <button class="tab-btn" data-tab="timeline">
+                        <i class="fas fa-history"></i>
+                        <span>Timeline</span>
+                    </button>
+                </div>
+                
+                <!-- Trending Tab -->
+                <div id="trending-tab" class="tab-content active">
+                    <div class="tab-header">
+                        <h3>Trending Events</h3>
+                        <button class="refresh-btn" id="refresh-news">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div id="trending-list" class="event-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <!-- Predictions Tab (Polymarket) -->
+                <div id="predictions-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Prediction Markets</h3>
+                        <button class="refresh-btn" id="refresh-predictions" title="Refresh predictions">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div id="polymarket-geo-panel" class="polymarket-container">
+                        <!-- Populated by Polymarket API -->
+                    </div>
+                </div>
+                
+                <!-- Regions Tab -->
+                <div id="regions-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Regions Overview</h3>
+                    </div>
+                    <div id="regions-list" class="regions-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <!-- Timeline Tab -->
+                <div id="timeline-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Event Timeline</h3>
+                        <select id="timeline-filter">
+                            <option value="all">All Events</option>
+                            <option value="conflicts">Conflicts</option>
+                            <option value="politics">Political</option>
+                            <option value="humanitarian">Humanitarian</option>
+                        </select>
+                    </div>
+                    <div id="timeline-list" class="timeline-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </aside>
+        </main>
+        
+        <!-- Country Detail Modal -->
+        <div id="country-modal" class="modal hidden">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <div class="country-header">
+                        <img id="country-flag" class="country-flag" src="" alt="Flag">
+                        <div class="country-title">
+                            <h2 id="country-name">Country Name</h2>
+                            <span id="country-region" class="country-region">Region</span>
+                            <span id="country-conflict-type" class="conflict-type-badge"></span>
+                        </div>
+                    </div>
+                    <button class="modal-close" id="close-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <!-- Stability Meter -->
+                    <div class="stability-section">
+                        <h4>Stability Index</h4>
+                        <div class="stability-meter">
+                            <div class="meter-track">
+                                <div id="stability-fill" class="meter-fill"></div>
+                            </div>
+                            <div class="meter-labels">
+                                <span>Critical</span>
+                                <span>Stable</span>
+                            </div>
+                        </div>
+                        <div id="stability-value" class="stability-value">--</div>
+                    </div>
+                    
+                    <!-- Key Statistics -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <span class="stat-card-value" id="country-population">--</span>
+                            <span class="stat-card-label">Population</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <span class="stat-card-value" id="country-conflicts">--</span>
+                            <span class="stat-card-label">Active Conflicts</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-friends"></i>
+                            <span class="stat-card-value" id="country-refugees">--</span>
+                            <span class="stat-card-label">Displaced</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-newspaper"></i>
+                            <span class="stat-card-value" id="country-events">--</span>
+                            <span class="stat-card-label">Recent Events</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Comprehensive Overview (shown for conflict zones) -->
+                    <div id="conflict-overview" class="conflict-overview hidden">
+                        <div class="overview-section">
+                            <h4><i class="fas fa-info-circle"></i> Conflict Overview</h4>
+                            <p id="overview-text"></p>
+                        </div>
+                        
+                        <div class="overview-grid">
+                            <!-- Historical Context -->
+                            <div class="overview-card">
+                                <h5><i class="fas fa-history"></i> Historical Context</h5>
+                                <p id="historical-context"></p>
+                            </div>
+                            
+                            <!-- Key Actors -->
+                            <div class="overview-card">
+                                <h5><i class="fas fa-users-cog"></i> Key Actors</h5>
+                                <div id="key-actors" class="actors-list"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline -->
+                        <div class="overview-section">
+                            <h5><i class="fas fa-stream"></i> Timeline of Major Events</h5>
+                            <div id="conflict-timeline" class="conflict-timeline"></div>
+                        </div>
+                        
+                        <!-- Humanitarian Impact -->
+                        <div class="overview-section">
+                            <h5><i class="fas fa-heart-broken"></i> Humanitarian Impact</h5>
+                            <div id="humanitarian-impact" class="impact-grid"></div>
+                        </div>
+                        
+                        <!-- International Involvement -->
+                        <div class="overview-section">
+                            <h5><i class="fas fa-globe"></i> International Involvement</h5>
+                            <div id="international-involvement" class="involvement-list"></div>
+                        </div>
+                        
+                        <!-- Peace Process & Economic Impact -->
+                        <div class="overview-grid">
+                            <div class="overview-card">
+                                <h5><i class="fas fa-dove"></i> Peace Process</h5>
+                                <p id="peace-process"></p>
+                            </div>
+                            <div class="overview-card">
+                                <h5><i class="fas fa-chart-line"></i> Economic Impact</h5>
+                                <p id="economic-impact"></p>
+                            </div>
+                        </div>
+                        
+                        <!-- Sanctions -->
+                        <div class="overview-section sanctions-section">
+                            <h5><i class="fas fa-ban"></i> Sanctions</h5>
+                            <p id="sanctions-info"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- News Feed -->
+                    <div class="news-section">
+                        <div class="section-header">
+                            <h4><i class="fas fa-rss"></i> Latest News <span class="news-subtitle">(Click to read full article)</span></h4>
+                            <div class="news-sources">
+                                <button class="source-btn active" data-source="all">All</button>
+                                <button class="source-btn" data-source="reuters">Reuters</button>
+                                <button class="source-btn" data-source="bbc">BBC</button>
+                                <button class="source-btn" data-source="aljazeera">Al Jazeera</button>
+                            </div>
+                        </div>
+                        <div id="country-news" class="news-feed">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Global Stats Modal -->
+        <div id="stats-modal" class="modal hidden">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h2><i class="fas fa-chart-line"></i> Global Statistics</h2>
+                    <button class="modal-close" id="close-stats-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="global-stats-grid">
+                        <div class="global-stat-card">
+                            <div class="global-stat-icon conflict">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="global-stat-info">
+                                <span class="global-stat-value" id="global-conflicts">56</span>
+                                <span class="global-stat-label">Active Conflicts</span>
+                                <span class="global-stat-change negative">+3 this month</span>
+                            </div>
+                        </div>
+                        <div class="global-stat-card">
+                            <div class="global-stat-icon refugees">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="global-stat-info">
+                                <span class="global-stat-value" id="global-refugees">108.4M</span>
+                                <span class="global-stat-label">Displaced People</span>
+                                <span class="global-stat-change negative">+2.1M YoY</span>
+                            </div>
+                        </div>
+                        <div class="global-stat-card">
+                            <div class="global-stat-icon peace">
+                                <i class="fas fa-dove"></i>
+                            </div>
+                            <div class="global-stat-info">
+                                <span class="global-stat-value" id="global-peace">23</span>
+                                <span class="global-stat-label">Peace Agreements</span>
+                                <span class="global-stat-change positive">+5 this year</span>
+                            </div>
+                        </div>
+                        <div class="global-stat-card">
+                            <div class="global-stat-icon crisis">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="global-stat-info">
+                                <span class="global-stat-value" id="global-crisis">12</span>
+                                <span class="global-stat-label">Humanitarian Crises</span>
+                                <span class="global-stat-change neutral">No change</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-section">
+                        <div class="chart-container">
+                            <h4>Conflicts by Region</h4>
+                            <canvas id="conflicts-chart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Stability Trend (6 months)</h4>
+                            <canvas id="trend-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="watchlist-section">
+                        <h4><i class="fas fa-eye"></i> Watchlist - Critical Countries</h4>
+                        <div id="watchlist" class="watchlist-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/news.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/polymarket.js"></script>
+    <script>
+        // Initialize Polymarket predictions when switching to predictions tab
+        document.addEventListener('DOMContentLoaded', function() {
+            let polymarketInitialized = false;
+            
+            // Watch for predictions tab activation
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.dataset.tab === 'predictions' && !polymarketInitialized) {
+                        PolymarketAPI.initConflictsPage('polymarket-geo-panel');
+                        polymarketInitialized = true;
+                    }
+                });
+            });
+            
+            // Refresh button for predictions
+            const refreshBtn = document.getElementById('refresh-predictions');
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', function() {
+                    // Clear cache and reload
+                    PolymarketAPI.cache = {};
+                    PolymarketAPI.initConflictsPage('polymarket-geo-panel');
+                    
+                    // Spin animation
+                    this.querySelector('i').style.animation = 'spin 1s linear';
+                    setTimeout(() => {
+                        this.querySelector('i').style.animation = '';
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

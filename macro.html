@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Macro Tracker - Economic Intelligence</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* ========================================
+           Macro Dashboard - Ultra Premium v2.0
+           Refined, Sophisticated, $10M Quality
+           ======================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Background Layers - Deeper, Richer */
+            --bg-void: #030405;
+            --bg-primary: #080a0e;
+            --bg-secondary: #0c0f14;
+            --bg-tertiary: #10141a;
+            --bg-elevated: #151b24;
+            --bg-card: #0e1218;
+            --bg-card-hover: #141a22;
+            --bg-glass: rgba(12, 15, 20, 0.88);
+            --bg-glass-light: rgba(21, 27, 36, 0.72);
+            
+            /* Accent Colors - Premium */
+            --accent-primary: #22d3ee;
+            --accent-primary-dim: rgba(34, 211, 238, 0.12);
+            --accent-secondary: #a78bfa;
+            --accent-gold: #fcd34d;
+            --accent-cyan: #06b6d4;
+            
+            /* Status Colors - Refined */
+            --growth-high: #34d399;
+            --growth-mid: #a3e635;
+            --stagnant: #fbbf24;
+            --recession: #f43f5e;
+            --crisis: #dc2626;
+            
+            /* Text Colors - Better Hierarchy */
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --text-dim: #475569;
+            
+            /* Border & Effects - Subtle */
+            --border-subtle: rgba(255, 255, 255, 0.04);
+            --border-default: rgba(255, 255, 255, 0.07);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --border-accent: rgba(34, 211, 238, 0.2);
+            
+            /* Shadows - Premium Depth */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45), 0 4px 8px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.35);
+            --shadow-glow: 0 0 40px rgba(34, 211, 238, 0.1);
+            --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            
+            /* Transitions - Refined Curves */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --transition-fast: 0.15s var(--ease-out-expo);
+            --transition-normal: 0.25s var(--ease-out-expo);
+            --transition-slow: 0.4s var(--ease-out-expo);
+            
+            /* Typography */
+            --font-xs: 0.7rem;
+            --font-sm: 0.8rem;
+            --font-base: 0.9rem;
+            --font-md: 1rem;
+            --font-lg: 1.125rem;
+            
+            /* Spacing */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.65;
+            letter-spacing: 0.01em;
+        }
+
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.4), rgba(167, 139, 250, 0.4));
+            border-radius: var(--radius-full);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.6), rgba(167, 139, 250, 0.6));
+        }
+
+        /* ========================================
+           Navigation Bar - Premium
+           ======================================== */
+        .nav-bar {
+            background: linear-gradient(180deg, 
+                rgba(12, 15, 20, 0.95) 0%, 
+                rgba(8, 10, 14, 0.98) 100%
+            );
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            padding: 0;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-toggle {
+            display: flex;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: 5px;
+            gap: 5px;
+            box-shadow: var(--shadow-md), var(--shadow-inner);
+            border: 1px solid var(--border-subtle);
+        }
+        
+        .nav-toggle a {
+            text-decoration: none;
+            font-size: var(--font-base);
+            padding: 12px 32px;
+            border-radius: var(--radius-md);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-toggle a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .nav-toggle a:hover::before {
+            opacity: 1;
+        }
+        
+        .nav-toggle a.active-conflicts {
+            color: #fff;
+            background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+            box-shadow: 0 0 40px rgba(244, 63, 94, 0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+        
+        .nav-toggle a.active-macro {
+            color: #fff;
+            background: linear-gradient(135deg, var(--growth-high) 0%, #059669 100%);
+            box-shadow: 0 0 40px rgba(52, 211, 153, 0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+        
+        .nav-toggle a.inactive {
+            color: var(--text-muted);
+            background: transparent;
+        }
+        
+        .nav-toggle a.inactive:hover {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.04);
+        }
+
+        /* ========================================
+           Header - Premium Stats Bar
+           ======================================== */
+        header {
+            background: linear-gradient(180deg, 
+                rgba(12, 15, 20, 0.9) 0%, 
+                rgba(8, 10, 14, 0.7) 100%
+            );
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--accent-primary) 30%,
+                var(--accent-secondary) 70%,
+                transparent 100%
+            );
+            opacity: 0.25;
+        }
+
+        .header-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 14px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition-normal);
+            min-width: 100px;
+        }
+
+        .stat-item:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-cyan);
+            line-height: 1.2;
+        }
+
+        .stat-value.positive { color: var(--growth-high); }
+        .stat-value.negative { color: var(--recession); }
+
+        .stat-label {
+            font-size: var(--font-xs);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: var(--font-xs);
+            color: var(--growth-high);
+            font-family: 'Share Tech Mono', monospace;
+            letter-spacing: 2px;
+            padding: 8px 16px;
+            background: rgba(52, 211, 153, 0.08);
+            border: 1px solid rgba(52, 211, 153, 0.15);
+            border-radius: var(--radius-full);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--growth-high);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 8px var(--growth-high);
+        }
+
+        .live-dot::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: var(--growth-high);
+            animation: pulse 1.8s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 0.7; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* ========================================
+           Main Layout
+           ======================================== */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 440px;
+            height: calc(100vh - 170px);
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        /* ========================================
+           Map Section
+           ======================================== */
+        .map-section {
+            position: relative;
+            background: radial-gradient(ellipse at center, 
+                var(--bg-secondary) 0%, 
+                var(--bg-void) 100%
+            );
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .leaflet-container {
+            background: transparent;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .map-controls {
+            position: absolute;
+            top: var(--space-6);
+            left: var(--space-6);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-btn {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--border-default);
+            color: var(--text-secondary);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--font-sm);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .control-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+        }
+
+        .control-btn.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            color: var(--bg-void);
+            font-weight: 700;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Legend Card - Premium Glass */
+        .legend {
+            position: absolute;
+            bottom: var(--space-6);
+            right: var(--space-6);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: var(--space-5);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-default);
+            z-index: 1000;
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .legend-title {
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            font-size: var(--font-sm);
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+            font-size: var(--font-sm);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .legend-color {
+            width: 32px;
+            height: 10px;
+            border-radius: var(--radius-full);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Central Bank Panel - Premium Glass Card */
+        .cb-panel {
+            position: absolute;
+            top: var(--space-6);
+            right: var(--space-6);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: var(--space-5);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-default);
+            z-index: 1000;
+            max-width: 360px;
+            max-height: 340px;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cb-title {
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            font-size: var(--font-base);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .cb-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: var(--font-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .cb-item:hover {
+            background: rgba(255,255,255,0.03);
+            padding-left: 10px;
+            padding-right: 10px;
+            margin: 0 -10px;
+            border-radius: var(--radius-sm);
+        }
+
+        .cb-item:last-child { border-bottom: none; }
+
+        .cb-name { 
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .cb-rate {
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            font-size: var(--font-base);
+        }
+
+        /* Rate Bar Visual */
+        .rate-bar-container {
+            flex: 1;
+            margin: 0 14px;
+            height: 6px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            max-width: 90px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .rate-bar {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.6s var(--ease-out-expo);
+            position: relative;
+        }
+
+        .rate-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .cb-direction {
+            font-size: var(--font-xs);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            margin-left: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .dir-hike { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
+        .dir-cut { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
+        .dir-hold { background: rgba(100, 116, 139, 0.12); color: #94a3b8; }
+
+        /* ========================================
+           Sidebar - Premium Panel
+           ======================================== */
+        .sidebar {
+            background: linear-gradient(180deg, 
+                var(--bg-secondary) 0%, 
+                var(--bg-primary) 100%
+            );
+            border-left: 1px solid var(--border-subtle);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, 
+                var(--accent-primary) 0%,
+                var(--accent-secondary) 50%,
+                transparent 100%
+            );
+            opacity: 0.25;
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+            padding: var(--space-2);
+            gap: var(--space-1);
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 50px;
+            padding: var(--space-3) var(--space-2);
+            text-align: center;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+            font-size: var(--font-xs);
+            font-weight: 600;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: var(--radius-full);
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .tab:hover {
+            background: rgba(34, 211, 238, 0.05);
+            color: var(--text-secondary);
+        }
+
+        .tab.active {
+            background: var(--bg-card);
+            color: var(--accent-cyan);
+        }
+
+        .tab.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-5);
+        }
+
+        /* ========================================
+           Country Detail Card
+           ======================================== */
+        .country-detail {
+            animation: slideIn 0.5s var(--ease-out-expo);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .country-header {
+            margin-bottom: var(--space-5);
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .country-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .country-region {
+            font-size: var(--font-sm);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .health-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            font-size: var(--font-sm);
+            font-weight: 600;
+            margin-top: var(--space-3);
+        }
+
+        .health-score {
+            font-size: 1.25rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .health-growing { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
+        .health-stable { background: rgba(163, 230, 53, 0.12); color: #bef264; }
+        .health-mixed { background: rgba(251, 191, 36, 0.12); color: #fbbf24; }
+        .health-declining { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
+        .health-crisis { background: rgba(220, 38, 38, 0.12); color: #fca5a5; }
+        .health-stagnant { background: rgba(100, 116, 139, 0.12); color: #94a3b8; }
+        .health-improving { background: rgba(163, 230, 53, 0.12); color: #bef264; }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-3);
+            margin: var(--space-5) 0;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .metric-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+        }
+
+        .metric-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .metric-label {
+            font-size: var(--font-xs);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-cyan);
+        }
+
+        .metric-value.positive { color: var(--growth-high); }
+        .metric-value.negative { color: var(--recession); }
+
+        /* Sparkline Container */
+        .sparkline-container {
+            height: 28px;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        /* ========================================
+           News Items - Premium Cards
+           ======================================== */
+        .news-section { margin-top: var(--space-5); }
+
+        .section-title {
+            font-size: var(--font-md);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .news-item {
+            background: var(--bg-card);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-3);
+            border-left: 3px solid var(--accent-primary);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .news-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.04), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .news-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .news-item:hover {
+            transform: translateX(6px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-item:hover::before {
+            opacity: 1;
+        }
+
+        .news-item:hover::after {
+            opacity: 1;
+        }
+
+        .news-item.high-impact {
+            border-left-color: var(--recession);
+        }
+
+        .news-item.high-impact::after {
+            background: linear-gradient(180deg, var(--recession), #be123c);
+        }
+
+        .news-source {
+            font-size: var(--font-xs);
+            color: var(--accent-primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .news-headline {
+            font-size: var(--font-base);
+            font-weight: 500;
+            margin-bottom: 10px;
+            line-height: 1.55;
+            color: var(--text-primary);
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: var(--font-xs);
+            color: var(--text-muted);
+        }
+
+        .news-category {
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: var(--font-xs);
+            letter-spacing: 0.5px;
+        }
+
+        .cat-rates { background: rgba(167, 139, 250, 0.12); color: #a78bfa; }
+        .cat-inflation { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
+        .cat-gdp { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
+        .cat-employment { background: rgba(59, 130, 246, 0.12); color: #93c5fd; }
+        .cat-trade { background: rgba(251, 191, 36, 0.12); color: #fbbf24; }
+
+        /* Reading Time Estimate */
+        .reading-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: var(--font-xs);
+            color: var(--text-dim);
+        }
+
+        /* ========================================
+           Commodity Cards - With Sparklines
+           ======================================== */
+        .commodity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-3);
+        }
+
+        .commodity-card {
+            background: var(--bg-card);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .commodity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .commodity-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .commodity-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .commodity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .commodity-name {
+            font-size: var(--font-xs);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .commodity-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-primary);
+            margin-top: 4px;
+        }
+
+        .commodity-change {
+            font-size: var(--font-sm);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .commodity-change.up { color: var(--growth-high); }
+        .commodity-change.down { color: var(--recession); }
+
+        .mini-sparkline {
+            height: 32px;
+            margin-top: 10px;
+        }
+
+        /* ========================================
+           Charts - Premium Styling
+           ======================================== */
+        .chart-container {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            margin-bottom: var(--space-5);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .chart-container:hover {
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-container:hover::before {
+            opacity: 0.5;
+        }
+
+        .chart-title {
+            font-size: var(--font-base);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========================================
+           Calendar Events - Premium Style
+           ======================================== */
+        .calendar-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-3);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition-normal);
+        }
+
+        .calendar-item:hover {
+            border-color: var(--border-accent);
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .calendar-date {
+            text-align: center;
+            min-width: 56px;
+            padding: 10px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-sm);
+        }
+
+        .calendar-day {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-cyan);
+            line-height: 1.2;
+        }
+
+        .calendar-month {
+            font-size: var(--font-xs);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .calendar-event { flex: 1; }
+
+        .calendar-title {
+            font-size: var(--font-base);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .calendar-country {
+            font-size: var(--font-sm);
+            color: var(--text-muted);
+        }
+
+        .calendar-impact {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .impact-high { background: var(--recession); color: var(--recession); }
+        .impact-medium { background: var(--stagnant); color: var(--stagnant); }
+        .impact-low { background: var(--growth-high); color: var(--growth-high); }
+
+        /* ========================================
+           Effects Panel - Cross-Border Effects
+           ======================================== */
+        .effect-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            margin-bottom: var(--space-4);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition-normal);
+        }
+
+        .effect-card:hover {
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .effect-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .effect-title {
+            font-size: var(--font-md);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .effect-arrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: var(--font-sm);
+            border-bottom: 1px dashed var(--border-subtle);
+            transition: all var(--transition-fast);
+        }
+
+        .effect-arrow:hover {
+            background: rgba(255,255,255,0.03);
+            padding-left: 10px;
+            margin-left: -10px;
+            padding-right: 10px;
+            margin-right: -10px;
+            border-radius: var(--radius-sm);
+        }
+
+        .effect-arrow:last-child { border-bottom: none; }
+
+        .effect-from, .effect-to {
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-elevated);
+            font-size: var(--font-sm);
+            font-weight: 500;
+        }
+
+        /* ========================================
+           Currency Strength Bars
+           ======================================== */
+        .currency-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .currency-code {
+            font-weight: 600;
+            width: 55px;
+            font-size: 0.8rem;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .currency-fill {
+            flex: 1;
+            height: 10px;
+            background: var(--bg-elevated);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .currency-fill-inner {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.8s var(--ease-out-expo);
+            position: relative;
+        }
+
+        .currency-fill-inner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .currency-value {
+            font-size: 0.75rem;
+            width: 65px;
+            text-align: right;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* ========================================
+           Data Tables - Premium Styling
+           ======================================== */
+        .index-table {
+            width: 100%;
+            font-size: 0.78rem;
+        }
+
+        .index-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all var(--transition-fast);
+        }
+
+        .index-row:hover {
+            background: rgba(255,255,255,0.02);
+            padding-left: 8px;
+            padding-right: 8px;
+            margin: 0 -8px;
+            border-radius: 6px;
+        }
+
+        .index-row:nth-child(even) {
+            background: rgba(255,255,255,0.01);
+        }
+
+        .index-name { color: var(--text-secondary); }
+        .index-value { font-weight: 600; font-family: 'Share Tech Mono', monospace; }
+        .index-change {
+            font-weight: 600;
+            min-width: 55px;
+            text-align: right;
+        }
+
+        /* ========================================
+           PMI Cards
+           ======================================== */
+        .pmi-card {
+            background: var(--bg-card);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .pmi-country {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .pmi-values {
+            display: flex;
+            gap: 12px;
+            font-size: 0.72rem;
+        }
+
+        .pmi-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            background: var(--bg-elevated);
+            border-radius: 6px;
+        }
+
+        .pmi-label {
+            color: var(--text-muted);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .pmi-value {
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .pmi-value.expansion { color: var(--growth-high); }
+        .pmi-value.contraction { color: var(--recession); }
+
+        /* ========================================
+           Search & Filters
+           ======================================== */
+        .search-bar { margin-bottom: var(--space-4); }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: var(--font-base);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            transition: all var(--transition-normal);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1), var(--shadow-glow);
+        }
+
+        .search-input::placeholder { 
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: var(--space-4);
+        }
+
+        .filter-chip {
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-full);
+            font-size: var(--font-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-weight: 600;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            color: var(--bg-void);
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+        }
+
+        /* ========================================
+           Loading State
+           ======================================== */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border-default);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========================================
+           Leaflet Popup - Premium Glass
+           ======================================== */
+        .leaflet-popup-content-wrapper {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            color: var(--text-primary);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl), var(--shadow-glow);
+            padding: 0;
+        }
+
+        .leaflet-popup-tip {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-accent);
+            border-top: none;
+            border-right: none;
+        }
+
+        .leaflet-popup-close-button {
+            color: var(--text-muted) !important;
+            font-size: 20px !important;
+            transition: color var(--transition-fast);
+        }
+
+        .leaflet-popup-close-button:hover {
+            color: var(--accent-primary) !important;
+        }
+
+        .popup-content { padding: 10px; }
+        
+        .popup-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .popup-metric {
+            display: flex;
+            justify-content: space-between;
+            font-size: var(--font-base);
+            margin: 7px 0;
+            padding: 4px 0;
+        }
+
+        .popup-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-primary));
+            color: var(--bg-void);
+            border: none;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: var(--font-sm);
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            width: 100%;
+            margin-top: 12px;
+            transition: all var(--transition-fast);
+            letter-spacing: 0.5px;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+        }
+
+        /* ========================================
+           Responsive Design
+           ======================================== */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 50vh auto;
+            }
+
+            .sidebar {
+                border-left: none;
+                border-top: 1px solid var(--border-subtle);
+            }
+
+            .cb-panel { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 1rem; }
+            h1 { font-size: 1.3rem; letter-spacing: 2px; }
+            .header-stats { gap: 0.75rem; }
+            .stat-item { padding: 10px 14px; min-width: 85px; }
+            .stat-value { font-size: 1.2rem; }
+            .map-controls { top: var(--space-3); left: var(--space-3); }
+            .control-btn { padding: 10px 14px; font-size: var(--font-sm); }
+            .legend { 
+                bottom: var(--space-3); 
+                right: var(--space-3); 
+                padding: var(--space-4); 
+                min-width: 170px;
+            }
+            .tab-content { padding: var(--space-3); }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .commodity-grid { grid-template-columns: 1fr; }
+            
+            .nav-toggle a {
+                padding: 10px 18px;
+                font-size: var(--font-sm);
+                letter-spacing: 1.5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-toggle {
+                padding: 3px;
+            }
+            
+            .nav-toggle a {
+                padding: 8px 14px;
+                gap: 8px;
+            }
+            
+            .header-stats {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 1.1rem;
+            }
+            
+            .tab {
+                font-size: 0.6rem;
+                padding: var(--space-2);
+            }
+        }
+
+        /* ========================================
+           Regional Aggregates
+           ======================================== */
+        .regional-card {
+            background: var(--bg-card);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition-fast);
+        }
+
+        .regional-card:hover {
+            border-color: var(--border-accent);
+        }
+
+        .regional-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--accent-cyan);
+        }
+
+        .regional-stats {
+            display: flex;
+            gap: 14px;
+            font-size: 0.72rem;
+        }
+
+        .regional-stat {
+            text-align: center;
+            padding: 8px 12px;
+            background: var(--bg-elevated);
+            border-radius: 6px;
+            flex: 1;
+        }
+
+        .regional-label {
+            color: var(--text-muted);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        /* Trade Flows */
+        .trade-flow-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+
+        .trade-flow-value {
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-gold);
+        }
+
+        /* ========================================
+           Polymarket Integration Styles
+           ======================================== */
+        
+        .polymarket-panel {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+        }
+
+        .pm-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pm-panel-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pm-subtitle {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        .pm-powered-by {
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            padding: 3px 8px;
+            background: var(--bg-elevated);
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .pm-powered-by:hover {
+            color: var(--accent-cyan);
+        }
+
+        .pm-cards-container {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .polymarket-card {
+            background: var(--bg-elevated);
+            border-radius: 10px;
+            padding: 12px;
+            border-left: 4px solid var(--text-muted);
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .polymarket-card:hover {
+            transform: translateX(4px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 4px 16px rgba(0, 212, 255, 0.15);
+        }
+
+        .polymarket-card.high-prob { border-left-color: #10b981; }
+        .polymarket-card.medium-prob { border-left-color: #f59e0b; }
+        .polymarket-card.low-prob { border-left-color: #ef4444; }
+
+        .pm-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .pm-probability {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pm-prob-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .pm-prob-label {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pm-volume {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .pm-vol-24h {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .pm-vol-label {
+            font-size: 0.55rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .pm-question {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .pm-outcomes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .pm-outcome {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            background: var(--bg-card);
+            border-radius: 5px;
+            font-size: 0.68rem;
+        }
+
+        .pm-outcome-name { color: var(--text-secondary); }
+        .pm-outcome-price {
+            font-weight: 600;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--text-primary);
+        }
+
+        .pm-card-footer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 8px;
+        }
+
+        .pm-total-vol { font-family: 'Share Tech Mono', monospace; }
+        .pm-end-date { flex: 1; }
+
+        .pm-link {
+            color: var(--text-muted);
+            padding: 3px 6px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .pm-link:hover {
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .pm-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .pm-spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid var(--border-default);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .pm-error, .pm-empty {
+            padding: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .pm-error { color: #ef4444; }
+
+        .macro-polymarket-section {
+            margin-top: 12px;
+        }
+
+        .macro-polymarket-section .polymarket-panel {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-toggle">
+            <a href="index.html" class="inactive">
+                <span>🔥</span> CONFLICTS
+            </a>
+            <a href="macro.html" class="active-macro">
+                <span>📊</span> MACRO
+            </a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>📊 Global Macro Tracker</h1>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="countryCount">130</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value positive" id="avgGrowth">+2.8%</div>
+                    <div class="stat-label">Global Growth</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="avgInflation">3.2%</div>
+                    <div class="stat-label">Avg Inflation</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="newsCount">75</div>
+                    <div class="stat-label">News Items</div>
+                </div>
+                <div class="stat-item">
+                    <div class="live-indicator">
+                        <span class="live-dot"></span>
+                        <span>LIVE DATA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="map-section">
+            <div class="map-controls">
+                <button class="control-btn active" id="healthView">Economic Health</button>
+                <button class="control-btn" id="growthView">GDP Growth</button>
+                <button class="control-btn" id="inflationView">Inflation</button>
+                <button class="control-btn" id="debtView">Debt/GDP</button>
+                <button class="control-btn" id="resetView">Reset Map</button>
+            </div>
+            <div id="map"></div>
+            
+            <!-- Central Bank Panel with Rate Bars -->
+            <div class="cb-panel">
+                <div class="cb-title">🏦 Central Bank Rates</div>
+                <div id="cbRates"></div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-title">Economic Health</div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(90deg, #10b981, #059669);"></div>
+                    <span>Strong Growth</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(90deg, #84cc16, #65a30d);"></div>
+                    <span>Moderate Growth</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(90deg, #f59e0b, #d97706);"></div>
+                    <span>Stagnant</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(90deg, #ef4444, #dc2626);"></div>
+                    <span>Recession</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(90deg, #dc2626, #991b1b);"></div>
+                    <span>Crisis</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-tabs">
+                <div class="tab active" data-tab="news">📰 News</div>
+                <div class="tab" data-tab="predictions">🔮 Predictions</div>
+                <div class="tab" data-tab="country">🏴 Country</div>
+                <div class="tab" data-tab="markets">📈 Markets</div>
+                <div class="tab" data-tab="trends">📊 Trends</div>
+                <div class="tab" data-tab="effects">🔗 Effects</div>
+                <div class="tab" data-tab="calendar">📅 Calendar</div>
+            </div>
+
+            <div class="tab-content">
+                <!-- News Tab -->
+                <div id="news-tab" class="tab-panel">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search news, countries, indicators..." id="searchInput">
+                    </div>
+                    <div class="filter-chips">
+                        <span class="filter-chip active" data-filter="all">All</span>
+                        <span class="filter-chip" data-filter="rates">Rates</span>
+                        <span class="filter-chip" data-filter="inflation">Inflation</span>
+                        <span class="filter-chip" data-filter="gdp">GDP</span>
+                        <span class="filter-chip" data-filter="employment">Jobs</span>
+                        <span class="filter-chip" data-filter="trade">Trade</span>
+                    </div>
+                    <div class="filter-chips" style="margin-top: 8px;">
+                        <span class="filter-chip region-filter active" data-region="all">🌍 All Regions</span>
+                        <span class="filter-chip region-filter" data-region="Europe">🇪🇺 Europe</span>
+                        <span class="filter-chip region-filter" data-region="Asia">🌏 Asia</span>
+                        <span class="filter-chip region-filter" data-region="Middle East">🕌 Middle East</span>
+                        <span class="filter-chip region-filter" data-region="Africa">🌍 Africa</span>
+                        <span class="filter-chip region-filter" data-region="North America">🇺🇸 N. America</span>
+                        <span class="filter-chip region-filter" data-region="South America">🌎 S. America</span>
+                        <span class="filter-chip region-filter" data-region="Oceania">🏝️ Oceania</span>
+                    </div>
+                    <div class="section-title">📰 Latest Macro News</div>
+                    <div id="newsItems"></div>
+                </div>
+
+                <!-- Predictions Tab (Polymarket) -->
+                <div id="predictions-tab" class="tab-panel" style="display: none;">
+                    <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>🔮 Economic Predictions</span>
+                        <button class="control-btn" id="refresh-predictions" style="padding: 6px 12px; font-size: 0.7rem;">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div id="polymarket-macro-panel" class="macro-polymarket-section">
+                        <!-- Populated by Polymarket API -->
+                    </div>
+                </div>
+
+                <!-- Country Tab -->
+                <div id="country-tab" class="tab-panel" style="display: none;">
+                    <div id="countryDetail">
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                            <p>Select a country on the map to view economic data</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Markets Tab -->
+                <div id="markets-tab" class="tab-panel" style="display: none;">
+                    <div class="section-title">📈 Stock Indices</div>
+                    <div class="chart-container">
+                        <div id="stockIndices"></div>
+                    </div>
+                    
+                    <div class="section-title">📊 Bond Yields (10Y)</div>
+                    <div class="chart-container">
+                        <div id="bondYields"></div>
+                    </div>
+                    
+                    <div class="section-title">💱 Currency Pairs</div>
+                    <div class="chart-container">
+                        <div id="currencyPairs"></div>
+                    </div>
+                    
+                    <div class="section-title">🏭 PMI Data</div>
+                    <div id="pmiData"></div>
+                </div>
+
+                <!-- Trends Tab -->
+                <div id="trends-tab" class="tab-panel" style="display: none;">
+                    <div class="section-title">🛢️ Energy</div>
+                    <div class="commodity-grid" id="energyGrid"></div>
+                    
+                    <div class="section-title" style="margin-top: 18px;">🥇 Precious Metals</div>
+                    <div class="commodity-grid" id="preciousGrid"></div>
+                    
+                    <div class="section-title" style="margin-top: 18px;">🔧 Industrial Metals</div>
+                    <div class="commodity-grid" id="industrialGrid"></div>
+                    
+                    <div class="section-title" style="margin-top: 18px;">🌾 Agriculture</div>
+                    <div class="commodity-grid" id="agricultureGrid"></div>
+                    
+                    <div class="section-title" style="margin-top: 18px;">💪 Currency Strength</div>
+                    <div id="currencyStrength"></div>
+                    
+                    <div class="chart-container" style="margin-top: 18px;">
+                        <div class="chart-title">📊 Regional GDP Growth Comparison</div>
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">📈 Yield Curve Comparison</div>
+                        <canvas id="yieldCurveChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Effects Tab -->
+                <div id="effects-tab" class="tab-panel" style="display: none;">
+                    <div class="section-title">🔗 Cross-Border Effects</div>
+                    
+                    <div class="effect-card">
+                        <div class="effect-header">
+                            <span class="effect-title">Fed Rate Impact</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">🇺🇸 Fed holds rates</span>
+                            <span>→</span>
+                            <span class="effect-to">💵 USD strengthens</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">💵 Strong USD</span>
+                            <span>→</span>
+                            <span class="effect-to">🌍 EM currency pressure</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">EM pressure</span>
+                            <span>→</span>
+                            <span class="effect-to">Capital outflows</span>
+                        </div>
+                    </div>
+
+                    <div class="effect-card">
+                        <div class="effect-header">
+                            <span class="effect-title">China Property Crisis</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">🇨🇳 Property weakness</span>
+                            <span>→</span>
+                            <span class="effect-to">⬇️ Commodity demand</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">Low demand</span>
+                            <span>→</span>
+                            <span class="effect-to">🇦🇺🇧🇷🇨🇱 Exporters hurt</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">Stimulus response</span>
+                            <span>→</span>
+                            <span class="effect-to">💴 Yuan depreciation</span>
+                        </div>
+                    </div>
+
+                    <div class="effect-card">
+                        <div class="effect-header">
+                            <span class="effect-title">Red Sea Disruption</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">🚢 Shipping delays</span>
+                            <span>→</span>
+                            <span class="effect-to">📦 Supply chain stress</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">Higher costs</span>
+                            <span>→</span>
+                            <span class="effect-to">🇪🇺 EU inflation pressure</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">Rerouting</span>
+                            <span>→</span>
+                            <span class="effect-to">🛢️ Oil/Gas prices up</span>
+                        </div>
+                    </div>
+
+                    <div class="effect-card">
+                        <div class="effect-header">
+                            <span class="effect-title">AI Chip Restrictions</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">🇺🇸 Export controls</span>
+                            <span>→</span>
+                            <span class="effect-to">🇨🇳 Tech sector pressure</span>
+                        </div>
+                        <div class="effect-arrow">
+                            <span class="effect-from">Supply constraints</span>
+                            <span>→</span>
+                            <span class="effect-to">🇹🇼🇰🇷 Chip makers benefit</span>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title" style="margin-top: 18px;">🌍 Regional Aggregates</div>
+                    <div id="regionalAggregates"></div>
+                    
+                    <div class="section-title" style="margin-top: 18px;">📦 Major Trade Flows</div>
+                    <div id="tradeFlows"></div>
+
+                    <div class="chart-container" style="margin-top: 18px;">
+                        <div class="chart-title">📊 Analyst Sentiment</div>
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Calendar Tab -->
+                <div id="calendar-tab" class="tab-panel" style="display: none;">
+                    <div class="section-title">📅 Economic Calendar</div>
+                    <div id="calendarEvents"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // ========================================
+        // Macro Dashboard JavaScript
+        // Premium Interactive Dashboard
+        // ========================================
+
+        let macroData = null;
+
+        // Country coordinates
+        const countryCoordinates = {
+            'United States': [39.8283, -98.5795],
+            'China': [35.8617, 104.1954],
+            'Japan': [36.2048, 138.2529],
+            'Germany': [51.1657, 10.4515],
+            'India': [20.5937, 78.9629],
+            'United Kingdom': [55.3781, -3.4360],
+            'France': [46.2276, 2.2137],
+            'Italy': [41.8719, 12.5674],
+            'Brazil': [-14.2350, -51.9253],
+            'Canada': [56.1304, -106.3468],
+            'Russia': [61.5240, 105.3188],
+            'South Korea': [35.9078, 127.7669],
+            'Australia': [-25.2744, 133.7751],
+            'Mexico': [23.6345, -102.5528],
+            'Spain': [40.4637, -3.7492],
+            'Indonesia': [-0.7893, 113.9213],
+            'Saudi Arabia': [23.8859, 45.0792],
+            'Netherlands': [52.1326, 5.2913],
+            'Turkey': [38.9637, 35.2433],
+            'Switzerland': [46.8182, 8.2275],
+            'Poland': [51.9194, 19.1451],
+            'Taiwan': [23.6978, 120.9605],
+            'Belgium': [50.8503, 4.3517],
+            'Sweden': [60.1282, 18.6435],
+            'Argentina': [-38.4161, -63.6167],
+            'Nigeria': [9.0820, 8.6753],
+            'Austria': [47.5162, 14.5501],
+            'Thailand': [15.8700, 100.9925],
+            'United Arab Emirates': [23.4241, 53.8478],
+            'Israel': [31.0461, 34.8516],
+            'Ireland': [53.1424, -7.6921],
+            'South Africa': [-30.5595, 22.9375],
+            'Hong Kong': [22.3193, 114.1694],
+            'Singapore': [1.3521, 103.8198],
+            'Malaysia': [4.2105, 101.9758],
+            'Denmark': [56.2639, 9.5018],
+            'Philippines': [12.8797, 121.7740],
+            'Norway': [60.4720, 8.4689],
+            'Vietnam': [14.0583, 108.2772],
+            'Bangladesh': [23.6850, 90.3563],
+            'Czech Republic': [49.8175, 15.4730],
+            'Romania': [45.9432, 24.9668],
+            'Pakistan': [30.3753, 69.3451],
+            'Chile': [-35.6751, -71.5430],
+            'Colombia': [4.5709, -74.2973],
+            'Finland': [61.9241, 25.7482],
+            'Egypt': [26.8206, 30.8025],
+            'Portugal': [39.3999, -8.2245],
+            'Greece': [39.0742, 21.8243],
+            'Hungary': [47.1625, 19.5033],
+            'New Zealand': [-40.9006, 174.8860],
+            'Qatar': [25.3548, 51.1839],
+            'Kuwait': [29.3117, 47.4818],
+            'Peru': [-9.1900, -75.0152],
+            'Morocco': [31.7917, -7.0926],
+            'Kenya': [-0.0236, 37.9062],
+            'Ukraine': [48.3794, 31.1656],
+            'Slovakia': [48.6690, 19.6990],
+            'Luxembourg': [49.8153, 6.1296],
+            'Bulgaria': [42.7339, 25.4858],
+            'Croatia': [45.1000, 15.2000],
+            'Lithuania': [55.1694, 23.8813],
+            'Slovenia': [46.1512, 14.9955],
+            'Latvia': [56.8796, 24.6032],
+            'Estonia': [58.5953, 25.0136]
+        };
+
+        // Initialize map
+        let map = L.map('map', {
+            zoomControl: true,
+            attributionControl: false
+        }).setView([25, 10], 2);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            maxZoom: 19,
+            minZoom: 2
+        }).addTo(map);
+
+        let markers = {};
+        let currentView = 'health';
+
+        // Load data
+        async function loadData() {
+            try {
+                const response = await fetch('data/macro_db.json');
+                macroData = await response.json();
+                initializeApp();
+            } catch (e) {
+                console.error('Error loading data:', e);
+                // Use sample data
+                macroData = getSampleData();
+                initializeApp();
+            }
+        }
+
+        // Sample data fallback
+        function getSampleData() {
+            return {
+                countryData: {
+                    'United States': { gdpGrowth: 2.5, inflation: 3.2, unemployment: 3.9, economicHealth: 72, trend: 'growing', region: 'North America', gdpBillions: 25500, interestRate: 5.5, debtToGdp: 123, tradeBalance: -800 },
+                    'China': { gdpGrowth: 5.2, inflation: 0.3, unemployment: 5.2, economicHealth: 58, trend: 'mixed', region: 'Asia', gdpBillions: 17700, interestRate: 3.45, debtToGdp: 77, tradeBalance: 600 },
+                    'Germany': { gdpGrowth: -0.1, inflation: 2.9, unemployment: 5.8, economicHealth: 52, trend: 'stagnant', region: 'Europe', gdpBillions: 4200, interestRate: 4.5, debtToGdp: 66, tradeBalance: 220 },
+                    'Japan': { gdpGrowth: 1.9, inflation: 3.3, unemployment: 2.5, economicHealth: 65, trend: 'improving', region: 'Asia', gdpBillions: 4200, interestRate: 0.25, debtToGdp: 255, tradeBalance: -65 },
+                    'United Kingdom': { gdpGrowth: 0.1, inflation: 4.0, unemployment: 4.4, economicHealth: 48, trend: 'stagnant', region: 'Europe', gdpBillions: 3100, interestRate: 5.25, debtToGdp: 98, tradeBalance: -180 },
+                    'India': { gdpGrowth: 7.8, inflation: 4.8, unemployment: 8.1, economicHealth: 68, trend: 'growing', region: 'Asia', gdpBillions: 3500, interestRate: 6.5, debtToGdp: 84, tradeBalance: -260 },
+                    'France': { gdpGrowth: 0.7, inflation: 2.3, unemployment: 7.1, economicHealth: 55, trend: 'stable', region: 'Europe', gdpBillions: 2800, interestRate: 4.5, debtToGdp: 112, tradeBalance: -95 },
+                    'Brazil': { gdpGrowth: 2.9, inflation: 4.5, unemployment: 7.8, economicHealth: 52, trend: 'improving', region: 'South America', gdpBillions: 2100, interestRate: 10.75, debtToGdp: 88, tradeBalance: 45 },
+                    'Canada': { gdpGrowth: 1.1, inflation: 2.7, unemployment: 6.1, economicHealth: 62, trend: 'stable', region: 'North America', gdpBillions: 2100, interestRate: 5.0, debtToGdp: 107, tradeBalance: -15 },
+                    'Australia': { gdpGrowth: 1.5, inflation: 3.6, unemployment: 4.1, economicHealth: 65, trend: 'stable', region: 'Oceania', gdpBillions: 1700, interestRate: 4.35, debtToGdp: 57, tradeBalance: 85 },
+                    'Turkey': { gdpGrowth: 4.0, inflation: 65.0, unemployment: 9.4, economicHealth: 28, trend: 'crisis', region: 'Europe/Asia', gdpBillions: 1100, interestRate: 50.0, debtToGdp: 35, tradeBalance: -55 },
+                    'Argentina': { gdpGrowth: -1.6, inflation: 276.0, unemployment: 6.9, economicHealth: 18, trend: 'crisis', region: 'South America', gdpBillions: 640, interestRate: 40.0, debtToGdp: 85, tradeBalance: 15 }
+                },
+                news: [
+                    { headline: 'Fed signals potential rate cuts in 2024', country: 'United States', category: 'rates', source: 'Reuters', time: '2h ago', impact: 'high' },
+                    { headline: 'China stimulus measures boost markets', country: 'China', category: 'gdp', source: 'Bloomberg', time: '4h ago', impact: 'medium' },
+                    { headline: 'Eurozone inflation falls to 2.4%', country: 'Global', category: 'inflation', source: 'FT', time: '6h ago', impact: 'high' },
+                    { headline: 'Japan ends negative interest rate policy', country: 'Japan', category: 'rates', source: 'Nikkei', time: '8h ago', impact: 'high' },
+                    { headline: 'UK GDP stagnates in Q4 2023', country: 'United Kingdom', category: 'gdp', source: 'BBC', time: '12h ago', impact: 'medium' },
+                    { headline: 'India posts strongest growth among major economies', country: 'India', category: 'gdp', source: 'Economic Times', time: '1d ago', impact: 'medium' },
+                    { headline: 'ECB holds rates, signals June cut', country: 'Global', category: 'rates', source: 'ECB', time: '1d ago', impact: 'high' }
+                ],
+                centralBanks: [
+                    { name: 'Federal Reserve', rate: 5.50, direction: 'hold', country: 'USA' },
+                    { name: 'ECB', rate: 4.50, direction: 'hold', country: 'EUR' },
+                    { name: 'Bank of Japan', rate: 0.25, direction: 'hike', country: 'JPN' },
+                    { name: 'Bank of England', rate: 5.25, direction: 'hold', country: 'GBR' },
+                    { name: 'PBoC', rate: 3.45, direction: 'cut', country: 'CHN' },
+                    { name: 'RBI', rate: 6.50, direction: 'hold', country: 'IND' },
+                    { name: 'Bank of Canada', rate: 5.00, direction: 'hold', country: 'CAN' },
+                    { name: 'RBA', rate: 4.35, direction: 'hold', country: 'AUS' },
+                    { name: 'SNB', rate: 1.50, direction: 'cut', country: 'CHE' },
+                    { name: 'Banco Central', rate: 10.75, direction: 'cut', country: 'BRA' }
+                ],
+                commodities: {
+                    energy: [
+                        { name: 'Crude Oil (WTI)', price: 78.65, change: 1.2, sparkline: [76, 77, 78, 77, 79, 78, 79] },
+                        { name: 'Brent Crude', price: 82.40, change: 0.9, sparkline: [80, 81, 82, 81, 83, 82, 82] },
+                        { name: 'Natural Gas', price: 1.72, change: -3.2, sparkline: [1.9, 1.85, 1.8, 1.75, 1.7, 1.72, 1.72] },
+                        { name: 'Gasoline', price: 2.28, change: 0.5, sparkline: [2.2, 2.25, 2.27, 2.26, 2.28, 2.28, 2.28] }
+                    ],
+                    precious: [
+                        { name: 'Gold', price: 2345.80, change: 0.8, sparkline: [2320, 2330, 2340, 2335, 2345, 2340, 2346] },
+                        { name: 'Silver', price: 27.85, change: 1.5, sparkline: [27, 27.2, 27.5, 27.6, 27.8, 27.7, 27.85] },
+                        { name: 'Platinum', price: 915.20, change: -0.4, sparkline: [920, 918, 916, 917, 915, 916, 915] },
+                        { name: 'Palladium', price: 985.50, change: -1.2, sparkline: [1000, 995, 990, 988, 985, 986, 985] }
+                    ],
+                    industrial: [
+                        { name: 'Copper', price: 4.28, change: 2.1, sparkline: [4.1, 4.15, 4.2, 4.22, 4.25, 4.27, 4.28] },
+                        { name: 'Aluminum', price: 2385.00, change: 0.7, sparkline: [2350, 2360, 2370, 2375, 2380, 2383, 2385] },
+                        { name: 'Iron Ore', price: 108.50, change: -0.8, sparkline: [112, 111, 110, 109, 108, 109, 108] },
+                        { name: 'Zinc', price: 2725.00, change: 1.3, sparkline: [2680, 2690, 2700, 2710, 2720, 2722, 2725] }
+                    ],
+                    agriculture: [
+                        { name: 'Wheat', price: 548.25, change: -1.5, sparkline: [560, 555, 552, 550, 548, 549, 548] },
+                        { name: 'Corn', price: 432.50, change: -0.8, sparkline: [440, 438, 435, 434, 433, 432, 432] },
+                        { name: 'Soybeans', price: 1185.00, change: 0.6, sparkline: [1175, 1178, 1180, 1182, 1184, 1183, 1185] },
+                        { name: 'Coffee', price: 178.90, change: 2.3, sparkline: [172, 174, 175, 176, 177, 178, 179] }
+                    ]
+                },
+                currencies: [
+                    { code: 'USD', name: 'US Dollar', strength: 85, color: '#10b981' },
+                    { code: 'EUR', name: 'Euro', strength: 62, color: '#3b82f6' },
+                    { code: 'GBP', name: 'British Pound', strength: 58, color: '#8b5cf6' },
+                    { code: 'JPY', name: 'Japanese Yen', strength: 35, color: '#ef4444' },
+                    { code: 'CHF', name: 'Swiss Franc', strength: 72, color: '#f59e0b' },
+                    { code: 'CNY', name: 'Chinese Yuan', strength: 48, color: '#ec4899' }
+                ],
+                calendar: [
+                    { date: '14', month: 'Feb', title: 'US CPI Inflation', country: 'United States', impact: 'high' },
+                    { date: '14', month: 'Feb', title: 'Eurozone GDP Flash', country: 'Eurozone', impact: 'high' },
+                    { date: '18', month: 'Feb', title: 'China LPR Rate Decision', country: 'China', impact: 'high' },
+                    { date: '19', month: 'Feb', title: 'FOMC Minutes Release', country: 'United States', impact: 'high' },
+                    { date: '20', month: 'Feb', title: 'ECB Monetary Policy Meeting', country: 'Eurozone', impact: 'high' },
+                    { date: '21', month: 'Feb', title: 'US & EU PMI Flash', country: 'Global', impact: 'medium' },
+                    { date: '27', month: 'Feb', title: 'US GDP Q4 Second Estimate', country: 'United States', impact: 'high' },
+                    { date: '28', month: 'Feb', title: 'US PCE Inflation', country: 'United States', impact: 'high' },
+                    { date: '06', month: 'Mar', title: 'ECB Rate Decision', country: 'Eurozone', impact: 'high' },
+                    { date: '07', month: 'Mar', title: 'US Non-Farm Payrolls', country: 'United States', impact: 'high' },
+                    { date: '12', month: 'Mar', title: 'US CPI Inflation', country: 'United States', impact: 'high' },
+                    { date: '19', month: 'Mar', title: 'FOMC Rate Decision', country: 'United States', impact: 'high' }
+                ]
+            };
+        }
+
+        function initializeApp() {
+            createMarkers();
+            renderCBRates();
+            renderNews();
+            renderMarkets();
+            renderCommodities();
+            renderCurrencyStrength();
+            renderCalendar();
+            renderCharts();
+            renderRegionalAggregates();
+            renderTradeFlows();
+            renderPMI();
+            updateStats();
+            setupEventListeners();
+        }
+
+        // Color functions
+        function getHealthColor(health) {
+            if (health >= 70) return '#10b981';
+            if (health >= 55) return '#84cc16';
+            if (health >= 40) return '#f59e0b';
+            if (health >= 25) return '#ef4444';
+            return '#dc2626';
+        }
+
+        function getGrowthColor(growth) {
+            if (growth >= 4) return '#10b981';
+            if (growth >= 2) return '#84cc16';
+            if (growth >= 0) return '#f59e0b';
+            if (growth >= -2) return '#ef4444';
+            return '#dc2626';
+        }
+
+        function getInflationColor(inflation) {
+            if (inflation <= 2) return '#10b981';
+            if (inflation <= 4) return '#84cc16';
+            if (inflation <= 7) return '#f59e0b';
+            if (inflation <= 15) return '#ef4444';
+            return '#dc2626';
+        }
+
+        function getDebtColor(debt) {
+            if (debt <= 40) return '#10b981';
+            if (debt <= 60) return '#84cc16';
+            if (debt <= 90) return '#f59e0b';
+            if (debt <= 120) return '#ef4444';
+            return '#dc2626';
+        }
+
+        function createMarkers() {
+            const countries = macroData.countryData;
+            
+            Object.entries(countries).forEach(([country, data]) => {
+                const coords = countryCoordinates[country];
+                if (!coords) return;
+
+                let color = getHealthColor(data.economicHealth);
+                const size = 6 + (data.gdpBillions ? Math.min(data.gdpBillions / 2000, 8) : 4);
+
+                const marker = L.circleMarker(coords, {
+                    radius: size,
+                    fillColor: color,
+                    color: '#fff',
+                    weight: 2,
+                    opacity: 0.9,
+                    fillOpacity: 0.7
+                }).addTo(map);
+
+                const popupContent = `
+                    <div class="popup-content">
+                        <div class="popup-title">${country}</div>
+                        <div class="popup-metric">
+                            <span>GDP Growth:</span>
+                            <span style="color: ${getGrowthColor(data.gdpGrowth)}">${data.gdpGrowth > 0 ? '+' : ''}${data.gdpGrowth}%</span>
+                        </div>
+                        <div class="popup-metric">
+                            <span>Inflation:</span>
+                            <span style="color: ${getInflationColor(data.inflation)}">${data.inflation}%</span>
+                        </div>
+                        <div class="popup-metric">
+                            <span>Unemployment:</span>
+                            <span>${data.unemployment}%</span>
+                        </div>
+                        <div class="popup-metric">
+                            <span>Debt/GDP:</span>
+                            <span style="color: ${getDebtColor(data.debtToGdp)}">${data.debtToGdp}%</span>
+                        </div>
+                        <button class="popup-btn" onclick="showCountryDetail('${country}')">View Full Data</button>
+                    </div>
+                `;
+                marker.bindPopup(popupContent);
+                marker.on('click', () => showCountryDetail(country));
+                
+                markers[country] = marker;
+            });
+        }
+
+        function updateMarkers() {
+            Object.entries(markers).forEach(([country, marker]) => {
+                const data = macroData.countryData[country];
+                if (!data) return;
+
+                let color;
+                switch(currentView) {
+                    case 'growth': color = getGrowthColor(data.gdpGrowth); break;
+                    case 'inflation': color = getInflationColor(data.inflation); break;
+                    case 'debt': color = getDebtColor(data.debtToGdp); break;
+                    default: color = getHealthColor(data.economicHealth);
+                }
+
+                marker.setStyle({ fillColor: color, color: '#fff' });
+            });
+        }
+
+        function showCountryDetail(country) {
+            const data = macroData.countryData[country];
+            if (!data) return;
+
+            // Switch to country tab
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+            document.querySelector('[data-tab="country"]').classList.add('active');
+            document.getElementById('country-tab').style.display = 'block';
+
+            const healthClass = data.trend === 'crisis' ? 'health-crisis' :
+                               data.trend === 'declining' ? 'health-declining' :
+                               data.trend === 'mixed' ? 'health-mixed' :
+                               data.trend === 'stagnant' ? 'health-stagnant' :
+                               data.trend === 'stable' ? 'health-stable' :
+                               data.trend === 'improving' ? 'health-improving' : 'health-growing';
+
+            const countryNews = macroData.news.filter(n => 
+                n.country === country || n.country === 'Global'
+            ).slice(0, 5);
+
+            const html = `
+                <div class="country-detail">
+                    <div class="country-header">
+                        <div class="country-name">${country}</div>
+                        <div class="country-region">${data.region} • GDP: $${data.gdpBillions}B</div>
+                        <div class="health-indicator ${healthClass}">
+                            <span class="health-score">${data.economicHealth}</span>
+                            <span>${data.trend.toUpperCase()}</span>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">GDP Growth</div>
+                            <div class="metric-value ${data.gdpGrowth >= 0 ? 'positive' : 'negative'}">
+                                ${data.gdpGrowth > 0 ? '+' : ''}${data.gdpGrowth}%
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Inflation</div>
+                            <div class="metric-value ${data.inflation > 5 ? 'negative' : ''}">${data.inflation}%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Unemployment</div>
+                            <div class="metric-value">${data.unemployment}%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Interest Rate</div>
+                            <div class="metric-value">${data.interestRate}%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Trade Balance</div>
+                            <div class="metric-value ${data.tradeBalance >= 0 ? 'positive' : 'negative'}">
+                                ${data.tradeBalance >= 0 ? '+' : ''}$${data.tradeBalance}B
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Debt/GDP</div>
+                            <div class="metric-value">${data.debtToGdp}%</div>
+                        </div>
+                    </div>
+
+                    <div class="news-section">
+                        <div class="section-title">📰 Related News</div>
+                        ${countryNews.map(n => `
+                            <div class="news-item ${n.impact === 'high' ? 'high-impact' : ''}">
+                                <div class="news-source">${n.source}</div>
+                                <div class="news-headline">${n.headline}</div>
+                                <div class="news-meta">
+                                    <span class="news-category cat-${n.category}">${n.category}</span>
+                                    <span>${n.time}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('countryDetail').innerHTML = html;
+        }
+
+        function renderCBRates() {
+            const container = document.getElementById('cbRates');
+            const maxRate = Math.max(...macroData.centralBanks.map(cb => cb.rate));
+            
+            container.innerHTML = macroData.centralBanks.map(cb => {
+                const barWidth = (cb.rate / maxRate) * 100;
+                const barColor = cb.direction === 'hike' ? '#ef4444' : cb.direction === 'cut' ? '#10b981' : '#64748b';
+                return `
+                    <div class="cb-item">
+                        <span class="cb-name">${cb.name}</span>
+                        <div class="rate-bar-container">
+                            <div class="rate-bar" style="width: ${barWidth}%; background: ${barColor};"></div>
+                        </div>
+                        <span class="cb-rate">${cb.rate}%</span>
+                        <span class="cb-direction dir-${cb.direction}">${cb.direction.toUpperCase()}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderNews() {
+            const container = document.getElementById('newsItems');
+            container.innerHTML = macroData.news.map(item => {
+                const readingTime = Math.ceil((item.headline.length / 200) + 1);
+                return `
+                    <div class="news-item ${item.impact === 'high' ? 'high-impact' : ''}">
+                        <div class="news-source">${item.source}</div>
+                        <div class="news-headline">${item.headline}</div>
+                        <div class="news-meta">
+                            <span class="news-category cat-${item.category}">${item.category}</span>
+                            <div>
+                                <span class="reading-time"><i class="fas fa-clock"></i> ${readingTime} min</span>
+                                <span style="margin-left: 10px;">${item.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMarkets() {
+            // Stock indices
+            const indices = [
+                { name: 'S&P 500', value: '5,234.18', change: '+0.65%', positive: true },
+                { name: 'NASDAQ', value: '16,428.82', change: '+0.89%', positive: true },
+                { name: 'Dow Jones', value: '39,069.59', change: '+0.32%', positive: true },
+                { name: 'FTSE 100', value: '7,820.36', change: '-0.12%', positive: false },
+                { name: 'DAX', value: '17,842.85', change: '+0.45%', positive: true },
+                { name: 'Nikkei 225', value: '39,740.44', change: '+1.21%', positive: true },
+                { name: 'Shanghai', value: '3,084.93', change: '+0.28%', positive: true }
+            ];
+
+            document.getElementById('stockIndices').innerHTML = `
+                <div class="index-table">
+                    ${indices.map(i => `
+                        <div class="index-row">
+                            <span class="index-name">${i.name}</span>
+                            <span class="index-value">${i.value}</span>
+                            <span class="index-change" style="color: ${i.positive ? '#10b981' : '#ef4444'}">${i.change}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Bond yields
+            const bonds = [
+                { name: 'US 10Y', value: '4.25%', change: '+2bp' },
+                { name: 'German 10Y', value: '2.38%', change: '-1bp' },
+                { name: 'UK 10Y', value: '4.12%', change: '+3bp' },
+                { name: 'Japan 10Y', value: '0.85%', change: '+5bp' },
+                { name: 'China 10Y', value: '2.32%', change: '-2bp' }
+            ];
+
+            document.getElementById('bondYields').innerHTML = `
+                <div class="index-table">
+                    ${bonds.map(b => `
+                        <div class="index-row">
+                            <span class="index-name">${b.name}</span>
+                            <span class="index-value">${b.value}</span>
+                            <span class="index-change">${b.change}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Currency pairs
+            const currencies = [
+                { name: 'EUR/USD', value: '1.0842', change: '-0.15%' },
+                { name: 'GBP/USD', value: '1.2648', change: '+0.08%' },
+                { name: 'USD/JPY', value: '150.85', change: '+0.32%' },
+                { name: 'USD/CHF', value: '0.8825', change: '-0.12%' },
+                { name: 'USD/CNY', value: '7.2085', change: '+0.05%' }
+            ];
+
+            document.getElementById('currencyPairs').innerHTML = `
+                <div class="index-table">
+                    ${currencies.map(c => `
+                        <div class="index-row">
+                            <span class="index-name">${c.name}</span>
+                            <span class="index-value">${c.value}</span>
+                            <span class="index-change">${c.change}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderCommodities() {
+            const categories = ['energy', 'precious', 'industrial', 'agriculture'];
+            const containerIds = ['energyGrid', 'preciousGrid', 'industrialGrid', 'agricultureGrid'];
+            
+            categories.forEach((cat, idx) => {
+                const container = document.getElementById(containerIds[idx]);
+                const items = macroData.commodities[cat];
+                
+                container.innerHTML = items.map(item => `
+                    <div class="commodity-card">
+                        <div class="commodity-header">
+                            <div>
+                                <div class="commodity-name">${item.name}</div>
+                                <div class="commodity-price">$${item.price.toLocaleString()}</div>
+                            </div>
+                            <span class="commodity-change ${item.change >= 0 ? 'up' : 'down'}">
+                                ${item.change >= 0 ? '▲' : '▼'} ${Math.abs(item.change)}%
+                            </span>
+                        </div>
+                        <div class="mini-sparkline" id="spark-${item.name.replace(/\s/g, '')}"></div>
+                    </div>
+                `).join('');
+                
+                // Add mini sparklines
+                items.forEach(item => {
+                    const sparkId = `spark-${item.name.replace(/\s/g, '')}`;
+                    renderMiniSparkline(sparkId, item.sparkline, item.change >= 0 ? '#10b981' : '#ef4444');
+                });
+            });
+        }
+
+        function renderMiniSparkline(containerId, data, color) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const width = container.offsetWidth || 100;
+            const height = 28;
+            const padding = 2;
+            
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+            const range = max - min || 1;
+            
+            const points = data.map((val, i) => {
+                const x = padding + (i / (data.length - 1)) * (width - padding * 2);
+                const y = height - padding - ((val - min) / range) * (height - padding * 2);
+                return `${x},${y}`;
+            }).join(' ');
+            
+            container.innerHTML = `
+                <svg width="${width}" height="${height}">
+                    <polyline
+                        fill="none"
+                        stroke="${color}"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        points="${points}"
+                        opacity="0.8"
+                    />
+                </svg>
+            `;
+        }
+
+        function renderCurrencyStrength() {
+            const container = document.getElementById('currencyStrength');
+            container.innerHTML = macroData.currencies.map(c => `
+                <div class="currency-bar">
+                    <span class="currency-code">${c.code}</span>
+                    <div class="currency-fill">
+                        <div class="currency-fill-inner" style="width: ${c.strength}%; background: ${c.color};"></div>
+                    </div>
+                    <span class="currency-value">${c.strength}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderCalendar() {
+            const container = document.getElementById('calendarEvents');
+            container.innerHTML = macroData.calendar.map(event => `
+                <div class="calendar-item">
+                    <div class="calendar-date">
+                        <div class="calendar-day">${event.date}</div>
+                        <div class="calendar-month">${event.month}</div>
+                    </div>
+                    <div class="calendar-event">
+                        <div class="calendar-title">${event.title}</div>
+                        <div class="calendar-country">${event.country}</div>
+                    </div>
+                    <div class="calendar-impact impact-${event.impact}"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderCharts() {
+            // GDP Growth Chart
+            const growthCtx = document.getElementById('growthChart');
+            if (growthCtx) {
+                new Chart(growthCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['North America', 'Europe', 'Asia Pacific', 'Latin America', 'Middle East', 'Africa'],
+                        datasets: [{
+                            label: '2024 GDP Growth %',
+                            data: [2.1, 0.8, 4.2, 1.8, 3.2, 3.5],
+                            backgroundColor: [
+                                'rgba(16, 185, 129, 0.8)',
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(132, 204, 22, 0.8)',
+                                'rgba(139, 92, 246, 0.8)',
+                                'rgba(236, 72, 153, 0.8)'
+                            ],
+                            borderColor: [
+                                '#10b981',
+                                '#f59e0b',
+                                '#3b82f6',
+                                '#84cc16',
+                                '#8b5cf6',
+                                '#ec4899'
+                            ],
+                            borderWidth: 2,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                ticks: { color: '#64748b', font: { size: 10 } },
+                                grid: { display: false }
+                            },
+                            y: {
+                                ticks: { color: '#64748b' },
+                                grid: { color: 'rgba(100, 116, 139, 0.1)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Yield Curve Chart
+            const yieldCtx = document.getElementById('yieldCurveChart');
+            if (yieldCtx) {
+                new Chart(yieldCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['3M', '6M', '1Y', '2Y', '5Y', '10Y', '30Y'],
+                        datasets: [{
+                            label: 'US',
+                            data: [5.45, 5.38, 5.02, 4.65, 4.35, 4.25, 4.45],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }, {
+                            label: 'Germany',
+                            data: [3.85, 3.65, 3.32, 2.92, 2.52, 2.38, 2.55],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }, {
+                            label: 'Japan',
+                            data: [0.02, 0.08, 0.18, 0.32, 0.55, 0.85, 1.75],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: '#94a3b8', font: { size: 11 } }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                ticks: { color: '#64748b' },
+                                grid: { color: 'rgba(100, 116, 139, 0.1)' }
+                            },
+                            y: {
+                                ticks: { color: '#64748b' },
+                                grid: { color: 'rgba(100, 116, 139, 0.1)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Sentiment Chart
+            const sentimentCtx = document.getElementById('sentimentChart');
+            if (sentimentCtx) {
+                new Chart(sentimentCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Bullish', 'Neutral', 'Bearish'],
+                        datasets: [{
+                            data: [42, 35, 23],
+                            backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                            borderColor: '#0a0d12',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: '#94a3b8', font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function renderRegionalAggregates() {
+            const regions = [
+                { name: 'G7 Economies', gdp: 2.1, inflation: 3.2, unemployment: 4.8 },
+                { name: 'BRICS', gdp: 4.8, inflation: 6.5, unemployment: 6.2 },
+                { name: 'Eurozone', gdp: 0.6, inflation: 2.4, unemployment: 6.5 },
+                { name: 'ASEAN', gdp: 4.5, inflation: 3.8, unemployment: 4.1 }
+            ];
+
+            const container = document.getElementById('regionalAggregates');
+            container.innerHTML = regions.map(r => `
+                <div class="regional-card">
+                    <div class="regional-name">${r.name}</div>
+                    <div class="regional-stats">
+                        <div class="regional-stat">
+                            <div class="regional-label">GDP</div>
+                            <div style="color: ${r.gdp >= 2 ? '#10b981' : '#f59e0b'}">${r.gdp > 0 ? '+' : ''}${r.gdp}%</div>
+                        </div>
+                        <div class="regional-stat">
+                            <div class="regional-label">Inflation</div>
+                            <div>${r.inflation}%</div>
+                        </div>
+                        <div class="regional-stat">
+                            <div class="regional-label">Unemployment</div>
+                            <div>${r.unemployment}%</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTradeFlows() {
+            const flows = [
+                { route: '🇨🇳 → 🇺🇸', value: '$575B', desc: 'China to US exports' },
+                { route: '🇺🇸 → 🇪🇺', value: '$368B', desc: 'US to EU exports' },
+                { route: '🇨🇳 → 🇪🇺', value: '$472B', desc: 'China to EU exports' },
+                { route: '🇯🇵 → 🇺🇸', value: '$143B', desc: 'Japan to US exports' }
+            ];
+
+            const container = document.getElementById('tradeFlows');
+            container.innerHTML = flows.map(f => `
+                <div class="trade-flow-item">
+                    <span>${f.route}</span>
+                    <span class="trade-flow-value">${f.value}</span>
+                    <span style="color: var(--text-muted); font-size: 0.72rem;">${f.desc}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderPMI() {
+            const pmiData = [
+                { country: 'United States', manufacturing: 51.5, services: 52.3 },
+                { country: 'China', manufacturing: 49.2, services: 51.8 },
+                { country: 'Germany', manufacturing: 43.1, services: 48.2 },
+                { country: 'Japan', manufacturing: 48.2, services: 52.5 }
+            ];
+
+            const container = document.getElementById('pmiData');
+            container.innerHTML = pmiData.map(p => `
+                <div class="pmi-card">
+                    <div class="pmi-country">${p.country}</div>
+                    <div class="pmi-values">
+                        <div class="pmi-item">
+                            <div class="pmi-label">Manufacturing</div>
+                            <div class="pmi-value ${p.manufacturing >= 50 ? 'expansion' : 'contraction'}">${p.manufacturing}</div>
+                        </div>
+                        <div class="pmi-item">
+                            <div class="pmi-label">Services</div>
+                            <div class="pmi-value ${p.services >= 50 ? 'expansion' : 'contraction'}">${p.services}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('countryCount').textContent = Object.keys(macroData.countryData).length;
+            document.getElementById('newsCount').textContent = macroData.news.length;
+        }
+
+        function setupEventListeners() {
+            // Tab switching
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+                    
+                    tab.classList.add('active');
+                    const tabId = tab.dataset.tab + '-tab';
+                    document.getElementById(tabId).style.display = 'block';
+                });
+            });
+
+            // Map view controls
+            const viewBtns = ['healthView', 'growthView', 'inflationView', 'debtView'];
+            viewBtns.forEach(btnId => {
+                document.getElementById(btnId)?.addEventListener('click', (e) => {
+                    document.querySelectorAll('.control-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentView = btnId.replace('View', '');
+                    updateMarkers();
+                });
+            });
+
+            document.getElementById('resetView')?.addEventListener('click', () => {
+                map.setView([25, 10], 2);
+            });
+
+            // Filter chips for news categories
+            document.querySelectorAll('.filter-chip:not(.region-filter)').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-chip:not(.region-filter)').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    const filter = chip.dataset.filter;
+                    filterNews(filter);
+                });
+            });
+            
+            // Region filter chips
+            document.querySelectorAll('.filter-chip.region-filter').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-chip.region-filter').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    const region = chip.dataset.region;
+                    filterByRegion(region);
+                });
+            });
+            
+            // Filter news by category
+            function filterNews(filter) {
+                const newsItems = document.querySelectorAll('.news-item');
+                newsItems.forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = 'block';
+                    } else {
+                        const category = item.dataset.category || '';
+                        item.style.display = category.includes(filter) ? 'block' : 'none';
+                    }
+                });
+            }
+            
+            // Filter by region (updates map markers and sidebar)
+            function filterByRegion(region) {
+                if (!macroData || !macroData.countryData) return;
+                
+                // Update map markers
+                markers.forEach((marker, key) => {
+                    const countryData = macroData.countryData[key];
+                    if (countryData) {
+                        const countryRegion = countryData.region || '';
+                        if (region === 'all' || countryRegion.includes(region)) {
+                            marker.setStyle({ opacity: 1, fillOpacity: 0.8 });
+                        } else {
+                            marker.setStyle({ opacity: 0.2, fillOpacity: 0.2 });
+                        }
+                    }
+                });
+                
+                // Could also filter country list in sidebar
+                console.log(`Filtering by region: ${region}`);
+            }
+
+            // Search
+            document.getElementById('searchInput')?.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                // Search logic here
+            });
+        }
+
+        // Initialize
+        loadData();
+    </script>
+    
+    <!-- Polymarket Integration -->
+    <script src="js/polymarket.js"></script>
+    <script>
+        // Initialize Polymarket predictions when switching to predictions tab
+        (function() {
+            let polymarketInitialized = false;
+            
+            // Watch for predictions tab activation
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    if (this.dataset.tab === 'predictions' && !polymarketInitialized) {
+                        setTimeout(() => {
+                            PolymarketAPI.initMacroPage('polymarket-macro-panel');
+                            polymarketInitialized = true;
+                        }, 100);
+                    }
+                });
+            });
+            
+            // Refresh button for predictions
+            document.getElementById('refresh-predictions')?.addEventListener('click', function() {
+                // Clear cache and reload
+                PolymarketAPI.cache = {};
+                PolymarketAPI.initMacroPage('polymarket-macro-panel');
+                
+                // Spin animation
+                const icon = this.querySelector('i');
+                if (icon) {
+                    icon.style.animation = 'spin 1s linear';
+                    setTimeout(() => {
+                        icon.style.animation = '';
+                    }, 1000);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
