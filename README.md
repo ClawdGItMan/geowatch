@@ -2,6 +2,8 @@
 
 An interactive platform for tracking geopolitical conflicts and macroeconomic trends with real-time data visualization.
 
+**Live:** https://geopolitical-tracker.vercel.app
+
 ![GeoWatch](https://img.shields.io/badge/Status-Active-brightgreen)
 ![Version](https://img.shields.io/badge/Version-2.0.0-blue)
 
